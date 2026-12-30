@@ -5,8 +5,8 @@
 
 Die Firmware ist mit ESP-IDF (C, LVGL 9) geschrieben und mit
 [Claude Code](https://claude.com/claude-code) entstanden. Am einfachsten baust und änderst du sie genauso:
-Claude Code liest das Repo, richtet die Umgebung ein, baut, flasht und hält sich dabei an die
-Regeln in `CLAUDE.md`. Wer lieber selbst arbeitet: Abschnitt „Von Hand“ weiter unten.
+Eine KI liest das Repo, richtet die Umgebung ein, baut, flasht und hält sich dabei an die
+Regeln in `AGENTS.md`. Wer lieber selbst arbeitet: Abschnitt „Von Hand“ weiter unten.
 
 Drei Firmwares werden gebraucht:
 
@@ -22,23 +22,22 @@ CAN-Frames einer Testfahrt, **nie ins Auto**). Zusätzlich gibt es `gateway` (Da
 des S3XY Commanders statt über das CAN-Gateway, `commander-panda.md`) und `receiver` (Anzeige
 „Reise“ mit Ankunftszeit und Energie am Ziel).
 
-## Mit Claude Code
+## Mit einer KI
 
 ### Einrichten
 
-1. Claude Code installieren (Desktop-App oder Kommandozeile, Anleitung auf
-   [claude.com/claude-code](https://claude.com/claude-code)). Dafür braucht es ein Konto bei
-   Anthropic mit einem passenden Abo oder API-Guthaben.
-2. Das Repo klonen und den Ordner in Claude Code öffnen.
-3. Claude Code bitten, die Umgebung einzurichten, zum Beispiel:
+Am schnellsten geht es mit einem Prompt für alles: **[prompts/alles-einrichten.md](prompts/alles-einrichten.md)**.
+Die KI klont das Repo, richtet ESP-IDF ein, baut die Firmware, flasht die drei Boards nacheinander und
+macht mit dir einen Test am Schreibtisch.
 
-   > Richte mir die Entwicklungsumgebung für dieses Projekt ein: ESP-IDF v5.5.3 unter Windows,
-   > so dass `firmware/build-all.ps1` läuft. Lies vorher `CLAUDE.md` und `docs/entwicklung.md`.
-   > Die Pfade dort gelten für den Rechner des Autors; nimm für mich passende Pfade.
+Das geht mit [Claude Code](https://claude.com/claude-code) (damit ist das Projekt entstanden) und mit
+anderen KI-Werkzeugen, die auf deinem PC Befehle ausführen dürfen, etwa Codex oder Cursor. Die Regeln des
+Projekts stehen in [AGENTS.md](../AGENTS.md) (nie auf den CAN-Bus senden, Bitpositionen nur aus den
+DBC-Dateien, Paketversion erhöhen und so weiter). Claude Code liest sie über `CLAUDE.md` von selbst, bei
+anderen Werkzeugen im Zweifel dazusagen: „Lies zuerst AGENTS.md.“
 
-   `CLAUDE.md` liest Claude Code von selbst. Darin stehen die Arbeitsregeln des Projekts (nie auf
-   den CAN-Bus senden, Bitpositionen nur aus den DBC-Dateien, Paketversion erhöhen und so
-   weiter). Die Pfade darin (`C:\dev\ESP32\…`) sind die des Autors.
+Datenblätter, Schaltpläne und Signalquellen, falls die KI etwas nachschlagen muss:
+[referenzen.md](referenzen.md).
 
 ### Bauen und flashen
 
@@ -49,8 +48,8 @@ des S3XY Commanders statt über das CAN-Gateway, `commander-panda.md`) und `rece
 
 > Flashe das Gateway an COM7, das linke Display an COM8, das rechte an COM9.
 
-Die COM-Ports musst du nicht kennen: „Such die Boards am USB und flashe jedes mit seiner
-Firmware“ genügt, Claude Code findet sie selbst.
+Die COM-Ports musst du nicht kennen, die KI findet sie. Alle drei Boards melden sich am USB aber gleich;
+steck sie deshalb nacheinander an und sag dazu, welches es ist.
 Danach geht jedes Update über Funk, ohne USB. Einrichtung und Ablauf:
 [update-unterwegs.md](update-unterwegs.md).
 
@@ -65,13 +64,13 @@ Einfach beschreiben, was anders sein soll. Beispiele:
 
 > Die Skala soll bis 200 statt 180 km/h gehen.
 
-Claude Code baut danach und sagt, welche Boards neu geflasht werden müssen. Ändert sich das
+Die KI baut danach und sagt, welche Boards neu geflasht werden müssen. Ändert sich das
 Funkpaket zwischen Gateway und Displays, erhöht es `PKT_VERSION`; dann **immer alle drei Boards
 zusammen** aktualisieren, sonst zeigen die Displays nichts an.
 
 Neue CAN-Signale: Die Bitpositionen ändern sich mit Tesla-Updates. Die aktuelle Signal-Datenbank
 ist [talas9/tesla-can-signal-db](https://github.com/talas9/tesla-can-signal-db) (DBC-Dateien je
-Software-Version). Claude Code sie herunterladen lassen und gegen einen Mitschnitt aus dem
+Software-Version). Die KI sie herunterladen lassen und gegen einen Mitschnitt aus dem
 eigenen Auto prüfen:
 
 > Mach einen Mitschnitt vom Gateway (`tools\usb_capture.cmd --all -t 60`) und prüf, ob das
@@ -83,9 +82,9 @@ Dafür hängt das Gateway im Auto zusätzlich per USB am Laptop.
 
 - Vor dem Flashen ins Auto im Demo-Modus am Schreibtisch ansehen.
 - Geheimnisse (OTA-Passwort, Hotspot-Passwort, ntfy-Thema, Freigabelinks) stehen nur in den
-  `*.local`-Dateien, die Git ignoriert. Claude Code darauf hinweisen, sie nie in Dateien des
+  `*.local`-Dateien, die Git ignoriert. Die KI darauf hinweisen, sie nie in Dateien des
   Repos oder in den Chat zu schreiben.
-- Das Gateway sendet nie auf den CAN-Bus. Das steht in `CLAUDE.md` und gilt auch für eigene
+- Das Gateway sendet nie auf den CAN-Bus. Das steht in `AGENTS.md` und gilt auch für eigene
   Änderungen.
 
 ## Von Hand
@@ -99,9 +98,13 @@ Dafür hängt das Gateway im Auto zusätzlich per USB am Laptop.
 - Python 3 für die Werkzeuge in `tools/` (`py -I tools\…`).
 - Node.js nur zum Neuerzeugen der Schriften (`firmware/fonts/generate.ps1`).
 
-`firmware/build-all.ps1` lädt die Umgebung über `C:\dev\ESP32\idf-env.ps1`, ein eigenes Skript
-des Autors (nicht im Repo, Inhalt in `entwicklung.md` beschrieben). Wer ESP-IDF anders
-installiert hat, passt diese Zeile an oder baut von Hand.
+Die Befehle zum Einrichten stehen in [AGENTS.md](../AGENTS.md), Abschnitt „Umgebung“. Danach findet
+`tools\umgebung.ps1` ESP-IDF von selbst, `build-all.ps1` ruft es auf. Für eigene `idf.py`-Befehle in jeder
+neuen PowerShell einmal:
+
+```powershell
+. .\tools\umgebung.ps1
+```
 
 ### Bauen
 

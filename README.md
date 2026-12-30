@@ -95,7 +95,9 @@ das nicht.
 | [docs/anzeigen.md](docs/anzeigen.md) | **Was die Displays zeigen:** alle Seiten mit Bild, Seite je Fahrer, Meldungen |
 | [docs/update-unterwegs.md](docs/update-unterwegs.md) | **Updates über Funk (OTA):** wie es funktioniert, einrichten, Fehlersuche |
 | [docs/software.md](docs/software.md) | Firmware bauen und ändern, mit Claude Code oder von Hand |
-| [docs/prompts/](docs/prompts/) | Beispiel-Prompts für Claude Code, z. B. Update über einen anderen Server |
+| [AGENTS.md](AGENTS.md) | **Für KI-Werkzeuge** (Claude Code, Codex, Cursor …): Regeln, Umgebung, Bauen, Flashen |
+| [docs/prompts/](docs/prompts/) | Prompts zum Einfügen: [alles einrichten und alle Boards flashen](docs/prompts/alles-einrichten.md), Update über einen anderen Server |
+| [docs/referenzen.md](docs/referenzen.md) | Datenblätter, Schaltpläne, Treiber und CAN-Signalquellen im Netz |
 | [mechanik/README.md](mechanik/README.md) | Halter im Detail (OpenSCAD, Druck, Slicer) |
 | [mechanik/haken/README.md](mechanik/haken/README.md) | Haken für das Gummiband |
 | [docs/can-signale.md](docs/can-signale.md) | genutzte CAN-Signale mit Bitpositionen, was am Auto geprüft ist |

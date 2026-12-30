@@ -5,7 +5,9 @@
 param([string[]]$Profiles = @('demo', 'gateway', 'receiver', 'receiver-drive', 'receiver-power', 'demo-power', 'can'))
 
 $ErrorActionPreference = 'Continue'
-. C:\dev\ESP32\idf-env.ps1 | Out-Null
+# eigene Quellen im Compilerprotokoll erkennen, egal wie der Ordner des Repos heißt
+$repo = [regex]::Escape((Split-Path -Leaf (Split-Path -Parent $PSScriptRoot)))
+try { . (Join-Path $PSScriptRoot '..\tools\umgebung.ps1') } catch { Write-Host "$_"; exit 1 }
 
 $defaults = @{
     'demo'     = 'sdkconfig.defaults;profiles/gateway-drive.defaults;profiles/demo.defaults'
@@ -49,7 +51,7 @@ foreach ($p in $Profiles) {
     $ok = $LASTEXITCODE -eq 0
     # eigene Warnungen/Fehler zeigen, nicht die aus ESP-IDF und Fremdkomponenten
     $out | Select-String -Pattern '(error|warning):' |
-        Where-Object { $_.Line -match 'tesla-display/(firmware/main|common|can-gateway/main)/' } |
+        Where-Object { $_.Line -match "$repo[/\\](firmware[/\\]main|common|can-gateway[/\\]main)[/\\]" } |
         Select-Object -Unique -First 30 | ForEach-Object { $_.Line }
     $out | Select-String -Pattern 'binary size|free\)' | ForEach-Object { $_.Line }
     if (-not $ok) {

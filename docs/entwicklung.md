@@ -2,24 +2,24 @@
 
 ## Umgebung
 
-Die Pfade sind die des Autors.
+Gebraucht wird **ESP-IDF v5.5.3**, die Version der Waveshare-Beispiele. `tools\umgebung.ps1` findet es neben
+dem Repo (`..\esp-idf-v5.5.3` mit den Werkzeugen in `..\.espressif`), über `IDF_PATH`, über den Espressif-Installer
+oder in den üblichen Ordnern und macht `idf.py` in der laufenden PowerShell verfügbar:
 
-| Was | Wo |
-|---|---|
-| ESP-IDF v5.5.3 (Version der Waveshare-Beispiele) | `C:\dev\ESP32\esp-idf-v5.5.3` |
-| Toolchain, Python-venv (Python 3.14) | `C:\dev\ESP32\.espressif` |
-| Umgebung aktivieren | `. C:\dev\ESP32\idf-env.ps1` (PowerShell, mit Punkt) |
-| Waveshare-Beispiele ESP32-S3-Touch-AMOLED-2.16 (ESP-IDF-Teil) | `C:\dev\ESP32\waveshare-demos-s3` |
-| Tesla-DBCs | `C:\dev\ESP32\referenz\dbc\` |
+```powershell
+. .\tools\umgebung.ps1
+```
 
-`export.ps1` von ESP-IDF nicht benutzen: es nimmt `python` aus dem PATH, und das ist auf
-diesem Rechner ein defekter Store-Alias (Python 3.13). `idf-env.ps1` nimmt das venv direkt.
+`export.ps1` von ESP-IDF geht auch, nimmt aber `python` aus dem PATH. Unter Windows ist das oft nur der
+Platzhalter des Stores. `umgebung.ps1` nimmt die Python-Umgebung von ESP-IDF direkt.
+
+Einrichten: [AGENTS.md](../AGENTS.md), Abschnitt „Umgebung“. Alle Befehle hier gelten im Ordner des Repos.
 
 ## Bauen
 
 ```powershell
-. C:\dev\ESP32\idf-env.ps1
-cd C:\dev\ESP32\tesla-display\firmware
+. .\tools\umgebung.ps1
+cd firmware
 idf.py build
 ```
 
@@ -32,13 +32,13 @@ und `receiver-power` (Anzeige „Leistung“, Ordner `build-receiver-power`). Da
 Ordner `can-gateway\build`):
 
 ```powershell
-& C:\dev\ESP32\tesla-display\firmware\build-all.ps1 -Profiles receiver-drive,receiver-power,can
+& .\firmware\build-all.ps1 -Profiles receiver-drive,receiver-power,can
 ```
 
 Ohne `-Profiles` baut das Skript alle Profile:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File C:\dev\ESP32\tesla-display\firmware\build-all.ps1
+powershell -ExecutionPolicy Bypass -File firmware\build-all.ps1
 ```
 
 Weitere Profile von Hand (im Ordner `firmware`):
@@ -79,8 +79,8 @@ Projekt `can-gateway/`, Ziel ESP32-S3. Einstellungen: `idf.py menuconfig` → �
 Tiefschlaf).
 
 ```powershell
-. C:\dev\ESP32\idf-env.ps1
-cd C:\dev\ESP32\tesla-display\can-gateway
+. .\tools\umgebung.ps1
+cd can-gateway
 idf.py -p COM7 flash monitor
 ```
 
@@ -92,8 +92,9 @@ Empfänger-Profil und loggen „Gateway gefunden, Kanal n“ bzw. eine falsche P
 Nie ins Auto; dort `can` flashen.
 
 ```powershell
-& C:\dev\ESP32\tesla-display\firmware\build-all.ps1 -Profiles can-sim
-cd C:\dev\ESP32\tesla-display\can-gateway\build-sim
+& .\firmware\build-all.ps1 -Profiles can-sim
+. .\tools\umgebung.ps1
+cd can-gateway\build-sim
 python -m esptool --chip esp32s3 -p COM7 -b 921600 write_flash "@flash_args"
 ```
 
@@ -111,9 +112,9 @@ nur CAN B.
 Mitschnitt über USB (Gateway am Auto und am Laptop):
 
 ```powershell
-C:\dev\ESP32\tesla-display\tools\usb_capture.cmd                 # Anzeige-IDs live dekodiert
-C:\dev\ESP32\tesla-display\tools\usb_capture.cmd --all -t 60     # alle IDs beider Busse
-C:\dev\ESP32\tesla-display\tools\usb_capture.cmd --all --csv C:\dev\ESP32\alles.csv
+.\tools\usb_capture.cmd                 # Anzeige-IDs live dekodiert
+.\tools\usb_capture.cmd --all -t 60     # alle IDs beider Busse
+.\tools\usb_capture.cmd --all --csv alles.csv
 ```
 
 Solange mitgeschnitten wird oder ein PC am USB hängt, schläft das Gateway nicht (der COM-Port
@@ -132,12 +133,12 @@ selbst erreichbar. Danach verlassen sie es, und das Gateway darf wieder schlafen
 (Gateway-Strom per USB aus der 12-V-Steckdose) und in P, Laptop in Reichweite:
 
 ```powershell
-& C:\dev\ESP32\tesla-display\firmware\build-all.ps1 -Profiles receiver-drive,receiver-power,can
-C:\dev\ESP32\tesla-display\tools\ota.cmd              # Gateway: hochladen, Neustart, prüfen
-C:\dev\ESP32\tesla-display\tools\ota.cmd links        # linkes Display (receiver-drive)
-C:\dev\ESP32\tesla-display\tools\ota.cmd rechts       # rechtes Display (receiver-power)
-C:\dev\ESP32\tesla-display\tools\ota.cmd alle         # beide Displays, dann das Gateway
-C:\dev\ESP32\tesla-display\tools\ota.cmd --info       # nur anzeigen, was wo läuft
+& .\firmware\build-all.ps1 -Profiles receiver-drive,receiver-power,can
+.\tools\ota.cmd              # Gateway: hochladen, Neustart, prüfen
+.\tools\ota.cmd links        # linkes Display (receiver-drive)
+.\tools\ota.cmd rechts       # rechtes Display (receiver-power)
+.\tools\ota.cmd alle         # beide Displays, dann das Gateway
+.\tools\ota.cmd --info       # nur anzeigen, was wo läuft
 ```
 
 Das Skript wechselt per `netsh` ins Gateway-WLAN und danach zurück ins vorige (ohne Internet
@@ -178,8 +179,8 @@ Update-WLAN lesen sie aber aus Paketen jeder Version.
 ## Mitschnitt vom Laptop (ohne ESP32)
 
 ```powershell
-py -I C:\dev\ESP32\tesla-display\tools\panda_capture.py            # Anzeige-IDs live
-py -I C:\dev\ESP32\tesla-display\tools\panda_capture.py --all -t 60 --csv alles.csv
+py -I tools\panda_capture.py            # Anzeige-IDs live
+py -I tools\panda_capture.py --all -t 60 --csv alles.csv
 ```
 
 ## Schriften neu erzeugen

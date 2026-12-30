@@ -14,7 +14,8 @@ Die S3-Variante; das gleich große Board mit ESP32-C6 läuft mit dieser Firmware
   der ESP-Komponenten-Registry, `firmware/main/idf_component.yml`). Es erledigt Display,
   Touch, LVGL-Anbindung und Helligkeit (`bsp_display_start()`, `bsp_display_brightness_set()`).
 - Hersteller-Beispiele: https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-2.16
-  (lokal: `C:\dev\ESP32\waveshare-demos-s3\`, ESP-IDF-Beispiele `01_AXP2101`, `02_lvgl_demo_v9`)
+  (ESP-IDF-Beispiele `01_AXP2101`, `02_lvgl_demo_v9`)
+- Schaltplan, Datenblätter, Komponenten: [referenzen.md](referenzen.md)
 
 ### Pins (aus dem Board-Paket 2.0.1, `include/bsp/esp32_s3_touch_amoled_2_16.h`)
 

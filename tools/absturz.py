@@ -9,11 +9,27 @@ import glob
 import hashlib
 import os
 import re
+import shutil
 import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ADDR2LINE = r"C:\dev\ESP32\.espressif\tools\xtensa-esp-elf\*\xtensa-esp-elf\bin\xtensa-esp32s3-elf-addr2line.exe"
+ADDR2LINE = "xtensa-esp32s3-elf-addr2line"
+
+
+def find_addr2line():
+    """Im PATH (nach tools/umgebung.ps1), sonst in den üblichen Werkzeugordnern von ESP-IDF."""
+    im_pfad = shutil.which(ADDR2LINE)
+    if im_pfad:
+        return im_pfad
+    ordner = [os.environ.get("IDF_TOOLS_PATH"), os.path.join(os.path.dirname(ROOT), ".espressif"),
+              r"C:\Espressif", os.path.join(os.path.expanduser("~"), ".espressif")]
+    for o in filter(None, ordner):
+        treffer = sorted(glob.glob(os.path.join(o, "tools", "xtensa-esp-elf", "*", "xtensa-esp-elf", "bin",
+                                                ADDR2LINE + "*")))
+        if treffer:
+            return treffer[-1]
+    return None
 
 
 def find_elf(kennung):
@@ -35,11 +51,11 @@ def main():
     elf = find_elf(kennung)
     if not elf:
         sys.exit(f"keine .elf zur Kennung {kennung} in build-elf/ (Firmware nicht von diesem Rechner?)")
-    tools = sorted(glob.glob(ADDR2LINE))
-    if not tools:
-        sys.exit("addr2line nicht gefunden")
+    addr2line = find_addr2line()
+    if not addr2line:
+        sys.exit(f"{ADDR2LINE} nicht gefunden (vorher . .\\tools\\umgebung.ps1)")
     print(f"{wo}, Zugriff auf 0x{vaddr}\n{elf}")
-    r = subprocess.run([tools[-1], "-pfiaC", "-e", elf] + ["0x" + a for a in kette.split()],
+    r = subprocess.run([addr2line, "-pfiaC", "-e", elf] + ["0x" + a for a in kette.split()],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
     print(r.stdout or r.stderr)
     return r.returncode

@@ -105,8 +105,8 @@ Bitpositionen: wattline `lib/signals.dart` und die DBCs.
 
 ## Quellen
 
-- talas9/tesla-can-signal-db, DBCs je Bus für Model 3 Firmware 2026.26.6.5 (MIT).
-  Lokal: `C:\dev\ESP32\referenz\dbc\talas9-Model3-2026.26.6.5\` (VEH, CH, PARTY).
+- talas9/tesla-can-signal-db, DBCs je Bus für Model 3 Firmware 2026.26.6.5 (MIT),
+  Busse VEH, CH und PARTY.
 - joshwardell/model3dbc (Stand 2021, MIT) – ältere Layouts, Busse als VehicleBus/ChassisBus.
 - cchvuth/wattline (Apache-2.0), `lib/signals.dart` und `lib/panda.dart`: an einem
   Model Y Juniper mit Commander live geprüfte Bitpositionen, Firmware bis 2026.38.
