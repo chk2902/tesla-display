@@ -1,0 +1,2 @@
+# Profil can-sim: Testfahrt als CAN-Frames statt echtem Bus (nur Schreibtisch)
+CONFIG_TD_SIM=y

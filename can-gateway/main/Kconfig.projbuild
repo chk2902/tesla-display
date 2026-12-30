@@ -1,0 +1,81 @@
+menu "Tesla CAN-Gateway"
+
+    choice TD_SPI_CAN
+        prompt "CAN-Chip an SPI (Bus CAN A des Boards)"
+        default TD_SPI_CAN_MCP2518FD
+        help
+            T-2CAN-FD hat einen MCP2518FD, T-2CAN einen MCP2515 (Aufschrift auf dem Chip).
+            Der zweite Bus (CAN B) laeuft immer ueber den TWAI im ESP32-S3.
+
+        config TD_SPI_CAN_MCP2518FD
+            bool "MCP2518FD (T-2CAN-FD)"
+        config TD_SPI_CAN_MCP2515
+            bool "MCP2515 (T-2CAN) - Treiber fehlt noch"
+        config TD_SPI_CAN_NONE
+            bool "keiner (nur CAN B)"
+    endchoice
+
+    choice TD_MCP_XTAL
+        prompt "Quarz des CAN-Chips"
+        default TD_MCP_XTAL_40
+        depends on TD_SPI_CAN_MCP2518FD
+        help
+            Laut Schaltplan T-2Can-Fd_V1.0 (LilyGO-Repo, project/) sitzt am MCP2518FD ein
+            40-MHz-Quarz (X1). Die LilyGO-Bibliothek nimmt 20 MHz an, das passt nicht dazu.
+
+        config TD_MCP_XTAL_20
+            bool "20 MHz"
+        config TD_MCP_XTAL_40
+            bool "40 MHz"
+    endchoice
+
+    config TD_MCP_XTAL_MHZ
+        int
+        default 40 if TD_MCP_XTAL_40
+        default 20
+
+    choice TD_TWAI_BUS
+        prompt "Welcher Tesla-Bus haengt an CAN B (TWAI im ESP32-S3)"
+        default TD_TWAI_BUS_VEHICLE
+        help
+            Vehicle-Bus an CAN B, weil der TWAI ohne Zusatztreiber laeuft: so kommen
+            die wichtigsten Daten auch dann, wenn der SPI-Chip nicht geht.
+            Der jeweils andere Bus haengt an CAN A (SPI-Chip).
+
+        config TD_TWAI_BUS_VEHICLE
+            bool "Vehicle-CAN (OBD-Pin 6/14)"
+        config TD_TWAI_BUS_CHASSIS
+            bool "Chassis-CAN (OBD-Pin 3/11)"
+    endchoice
+
+    config TD_SIM
+        bool "Simulation statt CAN (nur Schreibtisch, Profil can-sim)"
+        default n
+        help
+            Startet keine CAN-Treiber, sondern erzeugt die Frames einer Testfahrt selbst
+            (td_core/demo_model.c) und schickt sie durch Dekoder und ESP-NOW wie im Auto.
+            Nie ins Auto.
+
+    config TD_ESPNOW_CHANNEL
+        int "WLAN-Kanal fuer ESP-NOW"
+        range 1 13
+        default 1
+        help
+            Die Displays suchen den Kanal selbst (1..13).
+
+    config TD_IDLE_SLEEP_S
+        int "Tiefschlaf nach n Sekunden ohne CAN-Frames (0 = nie)"
+        default 120
+        help
+            Faellt das Auto in den Schlaf, schweigen die Busse. Dann schlaeft auch das
+            Gateway und wacht beim ersten Bit auf dem Bus wieder auf (RX-Pin bzw.
+            Interrupt des CAN-Chips). Wichtig, wenn die 12-V-Steckdose
+            im geparkten Auto Strom hat (z. B. Waechtermodus).
+
+    config TD_SLEEP_TIMER_S
+        int "Im Tiefschlaf spaetestens nach n Sekunden pruefen"
+        default 600
+        help
+            Sicherheitsnetz, falls das Aufwachen ueber den Bus nicht klappt.
+
+endmenu

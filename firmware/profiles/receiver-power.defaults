@@ -1,0 +1,3 @@
+# Display "Leistung" am CAN-Gateway: Daten per ESP-NOW, zeigt den Leistungsring
+CONFIG_TD_ROLE_RECEIVER=y
+CONFIG_TD_LAYOUT_POWER=y

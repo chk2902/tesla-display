@@ -1,0 +1,55 @@
+# Waveshare ESP32-S3-Touch-AMOLED-2.16: 16 MB Flash, 8 MB Octal-PSRAM.
+# Grundlage: Waveshare-Beispiel examples/esp-idf/02_lvgl_demo_v9, ergänzt für WLAN/ESP-NOW.
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_FREERTOS_HZ=1000
+CONFIG_LOG_COLORS=y
+CONFIG_APP_RETRIEVE_LEN_ELF_SHA=16
+# Update über das WLAN des Gateways (main/ota_join.c): zwei App-Partitionen, Rückfall auf die
+# alte Firmware, wenn die neue sich nicht bestätigt. Passwort: can-gateway/sdkconfig.local.
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+
+# PSRAM wie im Waveshare-Beispiel; große Puffer (LVGL) dürfen dorthin
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_FETCH_INSTRUCTIONS=y
+CONFIG_SPIRAM_RODATA=y
+CONFIG_SPIRAM_XIP_FROM_PSRAM=y
+CONFIG_ESP32S3_INSTRUCTION_CACHE_32KB=y
+CONFIG_ESP32S3_DATA_CACHE_64KB=y
+CONFIG_ESP32S3_DATA_CACHE_LINE_64B=y
+
+# Logs über die USB-C-Buchse (USB-Serial/JTAG im Chip)
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# WLAN: nur Station, kein Stromsparen (Latenz für die Blinker)
+CONFIG_ESP_WIFI_STATIC_TX_BUFFER=y
+CONFIG_ESP_WIFI_GMAC_SUPPORT=n
+CONFIG_ESP_WIFI_ENABLE_WPA3_SAE=n
+CONFIG_LWIP_IPV6=n
+
+# LVGL 9: Speicher über malloc (landet bei großen Blöcken im PSRAM)
+CONFIG_LV_COLOR_DEPTH_16=y
+CONFIG_LV_USE_CLIB_MALLOC=y
+CONFIG_LV_USE_CLIB_STRING=y
+CONFIG_LV_USE_CLIB_SPRINTF=y
+CONFIG_LV_OS_FREERTOS=y
+# Totwinkel-Leuchtstreifen: Deckkraft fällt exponentiell ab, als Verlauf mit 8 Stützpunkten
+CONFIG_LV_GRADIENT_MAX_STOPS=8
+# Tacho-Schrift 340 px: Glyphen größer als 255 px brauchen das große Schriftformat
+CONFIG_LV_FONT_FMT_TXT_LARGE=y
+CONFIG_LV_DEF_REFR_PERIOD=15
+CONFIG_LV_FONT_MONTSERRAT_14=y
+CONFIG_LV_USE_OBSERVER=y
+CONFIG_LV_USE_LOG=y
+CONFIG_LV_LOG_LEVEL_WARN=y
+CONFIG_LV_LOG_PRINTF=y
+
+# TLS (Update aus dem Internet) im PSRAM: das interne RAM braucht das WLAN
+CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC=y

@@ -1,0 +1,3 @@
+# Testwerte statt Auto. Mit gateway-drive kombinieren: Board 1 sendet sie per ESP-NOW weiter.
+CONFIG_TD_DEMO=y
+CONFIG_TD_DEMO_CHANNEL=1

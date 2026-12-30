@@ -1,0 +1,56 @@
+menu "Tesla Display: Grundlagen"
+
+    config TD_WIFI_SSID
+        string "WLAN des Commanders"
+        default "S3XY_OBD"
+        help
+            Nur fuer die Anzeige-Firmware im Gateway-Modus mit dem S3XY Commander.
+
+    config TD_WIFI_PASSWORD
+        string "WLAN-Passwort des Commanders"
+        default "12345678"
+
+    config TD_OTA_SSID
+        string "WLAN-Name fuer Firmware-Updates"
+        default "td-gateway"
+        help
+            Das Gateway oeffnet dieses WLAN, die Displays waehlen sich bei Bedarf ein.
+
+    config TD_OTA_PASSWORD
+        string "WLAN-Passwort fuer Firmware-Updates (leer = OTA aus)"
+        default ""
+        help
+            Mindestens 8 Zeichen. Nicht hier eintragen, sondern in can-gateway/sdkconfig.local
+            (CONFIG_TD_OTA_PASSWORD="..."), die Datei ist nicht im Repo. build-all.ps1 nimmt sie
+            fuer Gateway und Displays.
+
+    config TD_HOTSPOT_SSID
+        string "Handy-Hotspot fuer Updates aus dem Internet (leer = aus)"
+        default ""
+        help
+            2,4 GHz. Steht das Auto in P und ist der Hotspot da, waehlen sich Gateway und
+            Displays ein und holen neue Firmware nach der Inhaltsliste (TD_UPDATE_URL).
+            In can-gateway/sdkconfig.local eintragen, nicht hier.
+
+    config TD_HOTSPOT_PASSWORD
+        string "Passwort des Handy-Hotspots"
+        default ""
+
+    config TD_UPDATE_URL
+        string "Adresse der Inhaltsliste (https)"
+        default ""
+        help
+            Von tools/ota_publish.py geschrieben und mit dem OTA-Passwort unterschrieben.
+
+    config TD_HOTSPOT_ALWAYS
+        bool "Test: Displays immer in den Hotspot (ohne Gateway)"
+        default n
+        help
+            Nur fuer den Schreibtisch: das Display waehlt sich ohne Signal vom Gateway in den
+            Hotspot ein und sucht ihn auf allen Kanaelen (stoert ESP-NOW).
+
+    config TD_NTFY_TOPIC
+        string "ntfy.sh-Thema fuer Rueckmeldungen (leer = keine)"
+        default ""
+
+endmenu

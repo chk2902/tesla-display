@@ -1,0 +1,17 @@
+# Vorlage für can-gateway/sdkconfig.local (diese Datei kopieren und umbenennen).
+# sdkconfig.local ist per .gitignore vom Repo ausgenommen: Passwörter nie ins Repo.
+# firmware/build-all.ps1 nimmt die Werte für alle Profile (Gateway und Displays).
+# Fehlt die Datei, baut die Firmware ohne Update über WLAN.
+
+# WLAN des Gateways (td-gateway) und Schlüssel, mit dem die Inhaltsliste unterschrieben wird.
+# Lang und zufällig wählen, mindestens 8 Zeichen.
+CONFIG_TD_OTA_PASSWORD="hier-ein-langes-zufaelliges-passwort"
+
+# Update aus dem Internet über den Handy-Hotspot (docs/update-unterwegs.md).
+# Hotspot auf 2,4 GHz, WPA2 oder WPA2/WPA3.
+CONFIG_TD_HOTSPOT_SSID="name-des-hotspots"
+CONFIG_TD_HOTSPOT_PASSWORD="passwort-des-hotspots"
+# Freigabelink der Inhaltsliste inhalt.txt (https://...)
+CONFIG_TD_UPDATE_URL="https://drive.google.com/file/d/.../view?usp=sharing"
+# Thema auf ntfy.sh für die Rückmeldungen der Boards: zufällig wählen und nicht weitergeben
+CONFIG_TD_NTFY_TOPIC="zufaelliges-thema-123456"

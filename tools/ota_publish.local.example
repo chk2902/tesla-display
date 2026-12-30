@@ -1,0 +1,8 @@
+# Vorlage für tools/ota_publish.local (diese Datei kopieren und umbenennen, nicht im Repo).
+# Freigabelinks der drei Firmware-Dateien in Google Drive ("Jeder mit dem Link"),
+# siehe docs/update-unterwegs.md. tools\ota_publish.cmd --init legt die Dateien an.
+anzeige-links=https://drive.google.com/file/d/.../view?usp=sharing
+anzeige-rechts=https://drive.google.com/file/d/.../view?usp=sharing
+gateway=https://drive.google.com/file/d/.../view?usp=sharing
+# optional, falls das Skript die Ablage von Google Drive für Desktop nicht selbst findet:
+# ordner=G:\Meine Ablage\public\tesla-display

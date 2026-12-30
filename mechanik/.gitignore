@@ -1,0 +1,5 @@
+# fremde Modelle, nur zum Vermessen, nicht ins Repo
+vorlagen/
+# Slicer-Projekte: nur die fertigen mit matten Flächen (ElegooSlicer, Centauri Carbon 2, ASA)
+stl/*.3mf
+!stl/*_matt.3mf

@@ -1,0 +1,19 @@
+# ESP-IDF: Build-Ordner, heruntergeladene Komponenten, erzeugte Konfiguration
+build/
+build-*/
+managed_components/
+sdkconfig
+sdkconfig.old
+sdkconfig.local
+
+# CAN-Mitschnitte (tools/*_capture.py --csv), aber nicht die Partitionstabellen
+*.csv
+!partitions.csv
+
+__pycache__/
+
+# eigene Einstellungen (Freigabelinks)
+*.local
+
+# Bildvorlagen (fremde Rechte), nur lokal
+tools/car/

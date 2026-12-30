@@ -1,0 +1,101 @@
+menu "Tesla Display"
+
+    choice TD_ROLE
+        prompt "Rolle dieses Boards"
+        default TD_ROLE_GATEWAY
+        help
+            Gateway: verbindet sich per WLAN mit dem S3XY Commander, dekodiert die
+            CAN-Daten und schickt sie per ESP-NOW weiter.
+            Empfaenger: bekommt die Daten nur per ESP-NOW vom Gateway.
+
+        config TD_ROLE_GATEWAY
+            bool "Gateway (WLAN zum Commander)"
+        config TD_ROLE_RECEIVER
+            bool "Empfaenger (nur ESP-NOW)"
+    endchoice
+
+    choice TD_LAYOUT
+        prompt "Anzeige"
+        default TD_LAYOUT_DRIVE
+
+        config TD_LAYOUT_DRIVE
+            bool "Fahrt: Geschwindigkeit, Tempolimit, Blinker, Gang"
+        config TD_LAYOUT_TRIP
+            bool "Reise: Uhrzeit, Ankunft, Energie am Ziel, Blinker"
+        config TD_LAYOUT_POWER
+            bool "Leistung: Ring mit Antrieb und Rekuperation"
+    endchoice
+
+    config TD_DEMO
+        bool "Demo-Daten statt Auto"
+        default n
+        help
+            Erzeugt Testwerte (Geschwindigkeit, Blinker, Navigation, Leistung) ohne Auto.
+            Ein Gateway im Demo-Modus sendet sie auch per ESP-NOW (Kanal TD_DEMO_CHANNEL),
+            so lassen sich beide Boards zu Hause testen. Ein Empfaenger im Demo-Modus
+            erzeugt sie nur fuer sich und hoert nicht auf ESP-NOW.
+
+    config TD_DEMO_CHANNEL
+        int "WLAN-Kanal fuer ESP-NOW im Demo-Modus"
+        range 1 13
+        default 1
+        depends on TD_DEMO
+
+    # TD_WIFI_SSID / TD_WIFI_PASSWORD: common/components/td_core/Kconfig
+
+    config TD_PANDA_IP
+        string "IP des Commanders"
+        default "192.168.4.1"
+
+    config TD_PANDA_PORT
+        int "UDP-Port der Panda-Schnittstelle"
+        default 1338
+
+    config TD_TZ
+        string "Zeitzone (POSIX TZ)"
+        default "CET-1CEST,M3.5.0,M10.5.0/3"
+
+    config TD_BRIGHTNESS
+        int "Helligkeit in Prozent"
+        range 5 100
+        default 80
+
+    menu "Temperaturwaechter"
+
+        config TD_TEMP_GUARD
+            bool "Display bei Hitze dimmen und abschalten"
+            default y
+            help
+                Misst die Temperatur auf der Platine (QMI8658, ersatzweise den Fuehler im
+                ESP32-S3). Ueber der Dimm-Schwelle halbe Helligkeit, ueber der
+                Abschalt-Schwelle (15 s lang) Display aus und Tiefschlaf. Im Tiefschlaf
+                wird regelmaessig gemessen; unter der Einschalt-Schwelle startet das
+                Display wieder.
+
+        config TD_TEMP_DIM_C
+            int "Dimm-Schwelle in Grad C"
+            range 30 90
+            default 55
+            depends on TD_TEMP_GUARD
+
+        config TD_TEMP_OFF_C
+            int "Abschalt-Schwelle in Grad C"
+            range 35 95
+            default 65
+            depends on TD_TEMP_GUARD
+
+        config TD_TEMP_RESUME_C
+            int "Einschalt-Schwelle nach dem Abschalten in Grad C"
+            range 25 90
+            default 50
+            depends on TD_TEMP_GUARD
+
+        config TD_TEMP_CHECK_S
+            int "Im Hitzeschlaf alle n Sekunden messen"
+            range 10 600
+            default 60
+            depends on TD_TEMP_GUARD
+
+    endmenu
+
+endmenu

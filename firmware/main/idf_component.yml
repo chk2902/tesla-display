@@ -1,0 +1,10 @@
+## Abhängigkeiten: Board-Paket von Waveshare für das ESP32-S3-Touch-AMOLED-2.16
+## (wie im Waveshare-Beispiel examples/esp-idf/02_lvgl_demo_v9). Es bringt Display (CO5300),
+## Touch (CST9217), LVGL-Anbindung (esp_lvgl_adapter) und Helligkeit mit.
+dependencies:
+  idf:
+    version: '>=5.5.0'
+  waveshare/esp32_s3_touch_amoled_2_16: ^2.0.1
+  lvgl/lvgl: ^9.5.0
+  # Lagesensor auf dem Board, liefert die Temperatur für den Temperaturwächter (thermal.c)
+  waveshare/qmi8658: ^1.0.1
