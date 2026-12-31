@@ -22,7 +22,7 @@ In `anzeigen/` liegen Bilder aller Seiten für `anzeigen.md`, mit dem Anzeigecod
 | `laden.jpg` | beide Displays beim Laden (Auto mit Ladesäule) | README |
 | `halter-slicer.png` | beide Hälften auf der Druckplatte im ElegooSlicer | nachbau.md |
 | `halter-offen.jpg` | eine Halbschale mit eingesetztem Display und Kabel | nachbau.md |
-| `halter-haken.jpg` | zusammengesetzter Halter mit Haken und Gummiband | nachbau.md, mechanik/haken |
+| `halter-unten.jpg` | zusammengesetzter Halter von unten mit den Spangen auf den Zapfen | nachbau.md |
 | `t2can-widerstaende.jpg` | T-2CAN von oben, RZ1 und RZ2 markiert (vorher/nachher) | nachbau.md |
 | `gateway-verkabelt.jpg` | Schraubklemmen des T-2CAN mit den fünf Litzen | nachbau.md |
 | `a-saeule.jpg` | Diagnosestecker an der rechten A-Säule, nur das breite Steckerpaar eingesetzt | nachbau.md |

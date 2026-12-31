@@ -21,7 +21,9 @@ svg = opt.get('--svg')
 S = 0 if seite == 'rechts' else 1
 
 # --- Maße aus halter.scad ---
-WAND, XMAX, XF = 2.4, 95.0, 46.4
+WAND, D, CLR, BREITER, FUGE_X = 2.4, 46.0, 0.3, 0.25, 0.1
+XMAX = 2 * (D + BREITER) + 2 * CLR + WAND   # 95,5
+XF = (XMAX - WAND) / 2 + FUGE_X              # Trennfuge, 46,65
 P3, ZG, NEIG, RW = (-29.3564, 16.4145), 11.0, 20.0, 5.0
 ZR, DACH, FRONT_Y = 48.0, 2.5, 25.3          # Dach unten, Dachstärke, Wiegenfront (front + fr)
 SCHIENE_H, BLENDE_W = 7.0, 15.0

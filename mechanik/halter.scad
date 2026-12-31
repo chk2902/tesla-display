@@ -8,7 +8,8 @@
 //   Wiege  - nimmt beide Displays auf; eine Nase unten vor der Front hält sie nach vorn, oben
 //            2 mm Platz für Filz.
 //            Dach mit Fingerlöchern (flach gesenkt) über den Tasten, Blende nach vorn gegen
-//            Sonne/Spiegelung.
+//            Sonne/Spiegelung, darunter eine Luftführung (verdeckt die Tasten, Schlitze in der
+//            Blende) mit einem Stift an der Fuge. Unten zwei Zapfen-Paare für eine Spange (spange.scad, 31.12.).
 //   Fuß    - liegt auf der Ablage, hakt mit einer Lasche in den schmalen Schlitz. Zwei Keile
 //            außen und das Kabelgehäuse dahinter tragen die Wiege, eine Abdeckung bis in die
 //            Lüftung verdeckt die Kabel. Vorn eine durchgehende senkrechte Front von der Wiege
@@ -84,6 +85,7 @@ D   = 46;     // Breite = Höhe
 DT  = 22.5;   // Tiefe
 DR  = 5.8;    // Eckenradius
 clr = 0.3;    // Luft ringsum
+breiter = 0.25; // jede Hälfte innen so viel breiter: die Displays sind etwas breiter als 46 mm (31.12.)
 btn_y  = 9.6; // Tasten hinter der Front
 usb_y  = 8.6; // USB-C hinter der Front
 rst_x  = 41.3;// Reset-Loch unten, von links in der Frontansicht (aus der Zeichnung abgegriffen)
@@ -152,20 +154,47 @@ rast_fuss = 0.5;  // Arm an der Wurzel ringsum so viel verstärkt (45°); er ste
 rast_pos = [[40, 22.5], [2, 1], [75.5, 4.6]];
 rast_c   = [71.5, 79.2, 7.8, 7.5];   // Block für C: u von, bis, Oberkante v, so breit je Hälfte
 
+/* [Luftführung vorn] */
+// Unter der Blende eine Wand über die ganze Breite (Wange zu Wange): sie verdeckt den Spalt über
+// den Displays, in dem die Tasten im Licht der Tasterlöcher hell erscheinen. Die warme Luft aus dem
+// Filzspalt zieht unter der Blende nach vorn und vor der Wand durch je einen Schlitz nach oben ab.
+lf_schlitz = 10;    // Schlitz in der Blende (Größe wie hinten): Mitte so weit vor der Display-Front
+lf_abst    = 12.2;  // Luftführung: Rückseite so weit vor der Display-Front
+lf_d       = 2;     // ... so dick
+lf_unten   = 0;     // ... Unterkante so weit über der Oberkante der Displays
+// An der Fuge ist die Luftführung verdickt: dort ein Stift an der rechten Hälfte und ein Loch in der
+// linken; er richtet die beiden Blenden nach oben und unten aus
+stift_d     = 2.5;
+stift_l     = 3;
+stift_luft  = 0.15;
+stift_block = [8, 5.2];   // Verdickung: so breit (quer) und so dick
+
+/* [Zapfen für die Spange] */
+// Je Stelle zwei Zapfen links und rechts der Fuge, außen an der Wurzel ein 45°-Keil, am Ende ein
+// Querriegel. Eine gedruckte Spange (spange.scad) liegt zwischen Platte und Riegel, umfasst beide
+// Zapfen und liegt mit angeschrägten Schlitzwänden an den Keilen: sie hält die Hälften zusammen.
+// Maße hier ändern heißt spange.scad nachziehen.
+haken_abst = 24;              // Außenseiten der Zapfen so weit auseinander
+haken_b    = 3;               // Zapfen: so breit (in Schieberichtung der Spange)
+haken_t    = 4;               // ... so tief (quer zur Fuge)
+haken_l    = 4;               // ... so lang (unter die Platte)
+riegel     = [8, 1.2];        // Querriegel am Ende: so lang (in Schieberichtung), so dick
+haken_u    = [3.5, 115];      // Lage (u): unter der Wiege hinter der Front, hinten unter der Decke
+
 /* [Verbindung Wiege - Fuß] */
 pad_h    = 36;   // das Kabelgehäuse liegt so hoch an der Rückwand der Wiege an (ab Unterkante)
 
 $fn = 48;
 
 // ---------- abgeleitete Maße ----------
-W     = 2 * D + 2 * clr;          // Innenbreite für beide Displays
+W     = 2 * (D + breiter) + 2 * clr;   // Innenbreite für beide Displays
 front = DT + clr;                  // Display-Front (y)
 zr    = D + filz;                  // Dach unten
 Xmax  = W + wand;
 xc    = (Xmax - wand) / 2;         // Mitte der Wiege
 xf    = xc + fuge_x;               // Trennfuge der Halbschalen
 zg    = -schiene_h + pad_h / 2;    // Mitte der Anlage an der Rückwand (z), Drehpunkt der Neigung
-function dx(i) = clr + i * D;      // linke Kante von Display i
+function dx(i) = clr + breiter / 2 + i * (D + breiter);   // linke Kante von Display i (Mitte wie beim echten Display)
 st_x  = [dx(0) + D / 2 - stecker_b / 2, dx(1) + D / 2 + stecker_b / 2];   // Kabelweg quer: von bis
 
 // ---------- Hilfen ----------
@@ -240,8 +269,72 @@ module schlitz_trichter() {
     scheibe(n, 1);
 }
 
+// ---------- Luftführung vorn unter der Blende ----------
+lf_y = front + lf_abst;                                        // Rückseite der Wand (y)
+lf_z = D + lf_unten;                                           // Unterkante
+function bl_unten(y) = zr + (y - front - fr) * tan(blende_w);  // Unterseite der Blende bei y
+lf_ym = lf_y + lf_d / 2;                                       // Mitte der Wand
+lf_zs = (lf_z + bl_unten(lf_ym)) / 2 + 0.6;                    // Höhe des Stifts
+// Wand im Profil (y, z) zwischen y1 und y2, oben 1,2 mm in die Blende (Rundung verschwindet dort)
+module lf2d(y1, y2) { polygon([[y1, lf_z], [y2, lf_z], [y2, bl_unten(y2) + 1.2], [y1, bl_unten(y1) + 1.2]]); }
+module luftfuehrung() {
+    // über die ganze Breite, die Enden stecken in den Seitenwangen
+    translate([-1, 0, 0]) rotate([90, 0, 90]) rund_extr(W + 2, rund_d) lf2d(lf_y, lf_y + lf_d);
+    translate([xf - stift_block[0] / 2, 0, 0]) rotate([90, 0, 90]) rund_extr(stift_block[0], rund_d)
+        lf2d(lf_ym - stift_block[1] / 2, lf_ym + stift_block[1] / 2);
+}
+// Lüftungsschlitz in der Blende (Mitte des Displays in x = 0), senkrecht durch die Blende
+module blende_schlitz() {
+    p = (lf_schlitz - fr) / cos(blende_w); b = bl([p, 0]);
+    translate([0, b[0], b[1]]) rotate([blende_w, 0, 0]) {
+        langloch(schlitz_l, schlitz_b, 0, -1, dach + 2);
+        hull() {   // Fase oben
+            langloch(schlitz_l, schlitz_b, 0, dach - fase, 0.01);
+            langloch(schlitz_l + 2 * fase, schlitz_b + 2 * fase, 0, dach + 0.01, 0.01);
+        }
+    }
+}
+// Stift (rechte Hälfte) und Loch (linke Hälfte), quer über die Fuge
+module stift() {
+    translate([xf - 0.5, lf_ym, lf_zs]) rotate([0, 90, 0]) {
+        cylinder(d = stift_d, h = 0.5 + stift_l - 0.4, $fn = 24);
+        translate([0, 0, 0.5 + stift_l - 0.4]) cylinder(d1 = stift_d, d2 = stift_d - 0.8, h = 0.4, $fn = 24);
+    }
+}
+module stift_loch() {
+    translate([xf - 0.01, lf_ym, lf_zs]) rotate([0, 90, 0]) {
+        cylinder(d = stift_d + 2 * stift_luft, h = stift_l + 0.41, $fn = 24);
+        cylinder(d1 = stift_d + 2 * stift_luft + 0.6, d2 = stift_d + 2 * stift_luft, h = 0.31, $fn = 24);
+    }
+}
+
+// ---------- Zapfen für die Spange (Welt) ----------
+// Beim Druck wächst jede Hälfte zur Fuge hin; die Außenseite eines Zapfens zeigt also nach unten.
+// Deshalb läuft sie von der Platte aus unter 45° (Keil) zum Querriegel, der Riegel ist zur
+// Außenseite hin unter 45° angeschrägt: alles ohne Stützen. Für einen O-Ring taugen die Zapfen
+// nicht (er rutscht den Keil hinunter und über den Riegel ab); die Spange (spange.scad) liegt
+// am Keil an und auf den Flügeln des Riegels.
+// Lokal: e nach außen (weg von der Fuge), y wie Welt, z ab der Platte nach unten negativ
+module zapfen_lokal() {
+    L = haken_l; t = riegel[1]; g = L - t; b = haken_b; w = riegel[0] / 2;
+    translate([-haken_t + 1.5, -b / 2, -L]) cube([haken_t, b, L + 0.6]);
+    rotate([90, 0, 0]) linear_extrude(b, center = true)
+        polygon([[1.49, 0.6], [1.5 + g, 0.6], [1.5 + g, 0], [1.5, -g]]);
+    hull() {
+        translate([1.49, -b / 2, -L]) cube([0.01, b, t]);
+        translate([-haken_t + 1.5, -w, -L]) cube([haken_t - (w - b / 2) - 0.01, 2 * w, t]);
+    }
+}
+module haken_alle() {
+    for (u = haken_u, d = [-1, 1]) {
+        z0 = u < u_stufe ? -wiege_tief : ab_oben(u) - ab_dicke;   // unter der Platte bzw. der Decke
+        translate([xf + d * (haken_abst / 2 - 1.5), -u, z0 + 0.01]) mirror([d < 0 ? 1 : 0, 0, 0]) zapfen_lokal();
+    }
+}
+
 module wiege() {
     wiege_koerper();
+    luftfuehrung();
     // Rastnase unten innen, je Display eine
     for (i = [0, 1])
         translate([dx(i) + D / 2 - nase_b / 2, 0, -0.2]) rotate([90, 0, 90]) rund_extr(nase_b, 0.2)
@@ -281,6 +374,8 @@ module wiege_koerper() {
             // Flachsenkung um die drei Löcher
             hull() for (k = [-1, 1])
                 translate([dx(i) + D / 2 + 10 * k, DT - btn_y, zr + dach - senk_t]) cylinder(d1 = senk_d, d2 = senk_d + 2 * (senk_t + 1), h = senk_t + 1);
+            // Lüftungsschlitz vorn in der Blende, vor der Luftführung
+            translate([dx(i) + D / 2, 0, 0]) blende_schlitz();
             // Reset-Loch unten
             // (x der Wiege zeigt vom Fahrer aus gesehen nach links, daher gespiegelt)
             translate([dx(i) + D - rst_x, rst_y, -schiene_h - 1]) {
@@ -588,7 +683,7 @@ module ablage() {
 
 // ---------- Halbschalen ----------
 // Wiege und Fuß in einem Stück, vor dem Teilen
-module halter() { fuss(); auf_wiege() wiege(); bett_kante(); }
+module halter() { fuss(); auf_wiege() wiege(); bett_kante(); haken_alle(); }
 
 // Halbraum der rechten (s = 0, x <= xf) bzw. linken (s = 1) Hälfte
 module halbraum(s) { translate([s == 0 ? -100 : xf, -300, -100]) cube([100 + (s == 0 ? xf : 0), 400, 300]); }
@@ -698,6 +793,7 @@ module haelfte(s) {
             intersection() { halter(); auf_wiege() dach_band(xf - 0.01, xf + o - sp, zr, dach_m - g / 2, f); }
             rippen_decke(1);
             auf_wiege() rippen_dach(1);
+            auf_wiege() stift();
         }
         lap_band(xf - o, xf + 0.01, -g / 2, ab_dicke);
         auf_wiege() dach_band(xf - o, xf + 0.01, dach_m - g / 2, zr + dach + 2);
@@ -713,6 +809,7 @@ module haelfte(s) {
         for (k = [0 : 2]) rast_ort(k) rast_tasche();
         rippen_decke(0);
         auf_wiege() rippen_dach(0);
+        auf_wiege() stift_loch();
     }
 }
 

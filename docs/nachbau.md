@@ -58,13 +58,11 @@ Nur die T-2CAN-FD-Variante (MCP2518FD) läuft mit beiden Bussen. Für das T-2CAN
 | # | Teil | Bezugsquelle |
 | --- | --- | --- |
 | 9 | **Halter**, zwei Halbschalen, gedruckt aus **ASA**, schwarz matt (~100 g) | selbst drucken, `mechanik/` |
-| 10 | 4× **Haken** für das Gummiband, ebenfalls ASA | selbst drucken, `mechanik/haken/` |
-| 11 | **Gummiband**, das die beiden Hälften zusammenhält | Haushalt |
-| 12 | **2-Komponenten-Kleber** (Epoxid) für die Haken | Baumarkt |
-| 13 | 8× **Filzgleiter, rund, 10 mm**, selbstklebend (vier je Hälfte, unter dem Fuß) | Baumarkt |
-| 14 | **Filz**, selbstklebend, etwa 2 mm dick: unter das Dach über den Displays | Baumarkt |
-| 15 | **Gehäuse für das T-2CAN** (fremdes Modell, 3D-Druck) | [MakerWorld 3325116](https://makerworld.com/de/models/3325116-lilygo-t-2can) |
-| 16 | Gewebeband (Fleece) für Kfz-Kabelbäume, Kabelbinder, Schrumpfschlauch, Aderendhülsen | Kfz-Zubehör, Baumarkt |
+| 10 | 2× **Spange**, gedruckt aus ASA: hält die beiden Hälften unten zusätzlich zusammen (über angeformte Zapfen) | selbst drucken, `mechanik/` |
+| 11 | 8× **Filzgleiter, rund, 10 mm**, selbstklebend (vier je Hälfte, unter dem Fuß) | Baumarkt |
+| 12 | **Filz**, selbstklebend, etwa 2 mm dick: unter das Dach über den Displays | Baumarkt |
+| 13 | **Gehäuse für das T-2CAN** (fremdes Modell, 3D-Druck) | [MakerWorld 3325116](https://makerworld.com/de/models/3325116-lilygo-t-2can) |
+| 14 | Gewebeband (Fleece) für Kfz-Kabelbäume, Kabelbinder, Schrumpfschlauch, Aderendhülsen | Kfz-Zubehör, Baumarkt |
 
 ### Werkzeug
 
@@ -84,6 +82,7 @@ Der Halter besteht aus zwei Halbschalen, in der Mitte zwischen den Displays gete
 | `mechanik/stl/halter_beide_matt.3mf` | **Slicer-Projekt für den Elegoo Centauri Carbon 2** (ElegooSlicer, ASA, 0,2 mm Schichten, matte Oberseiten): öffnen, slicen, drucken. Beide Hälften, ca. 5 h, 98 g |
 | `mechanik/stl/halter_rechts_matt.3mf`, `halter_links_matt.3mf` | dasselbe je Hälfte einzeln (je ca. 2 h 50 min) |
 | `mechanik/stl/halter_rechts.stl`, `halter_links.stl` | für andere Drucker und Slicer |
+| `mechanik/stl/spange_varianten.stl` | drei Spangen mit verschiedener Vorspannung (1, 2, 3 Kerben), flach, ohne Stützen, ein paar Minuten; die passende zweimal nehmen bzw. nachdrucken |
 | `mechanik/halter.scad` | das OpenSCAD-Modell, zum Anpassen |
 | `mechanik/stl/kontur_probe.stl` | nur der seitliche Umriss als flacher Rahmen: erst damit die Passung im Auto prüfen |
 | `mechanik/seitenansicht_1zu1.pdf` | Seitenansicht 1:1 auf A4 zum Ausdrucken und Anhalten im Auto (mit 100 % drucken) |
@@ -96,9 +95,7 @@ Einstellungen für andere Drucker:
 - Rand (Brim) „Nur außen“, 8–10 mm. Bauteillüfter höchstens 25 %, Bauraum vorheizen.
 - Matte Oberseiten: im Slicer „Fuzzy Skin“ nur auf Dach, Sonnenblende, Abdeckung und Front (in den `*_matt.3mf` schon markiert, siehe `mechanik/README.md`).
 
-**Haken** (`mechanik/haken/haken_4x.stl`): vier Stück, liegen auf der Seite, ohne Stützen.
-
-**Gateway-Gehäuse:** das Modell von MakerWorld (Teil 15), ebenfalls aus ASA oder PETG (es liegt hinter der Verkleidung, nicht in der Sonne).
+**Gateway-Gehäuse:** das Modell von MakerWorld (Teil 13), ebenfalls aus ASA oder PETG (es liegt hinter der Verkleidung, nicht in der Sonne).
 
 ## 2. Firmware bauen
 
@@ -121,7 +118,7 @@ idf.py -B build -p COM7 flash monitor
 
 2. **Die beiden 120-Ω-Widerstände RZ1 und RZ2 auslöten.** Das Board schließt jeden Bus fest mit 120 Ω ab, ohne Schalter. Der Tesla-Bus ist schon an beiden Enden abgeschlossen; ein dritter Abschluss kann Fehler im Auto verursachen. Sie sitzen je neben dem silbernen Transceiver-Modul (MORNSUN), Aufdruck „121“ (Bild „pinout diagram“ im [LilyGO-Wiki](https://wiki.lilygo.cc/products/industrial-series/t-2can-fd/)). Prüfen: Board stromlos, an der Klemme CAN-H gegen CAN-L. Vorher ~120 Ω, danach kΩ oder kein Durchgang.
 3. **Antenne anschrauben.** Das Funkmodul (ESP32-S3-WROOM-1U) hat keine Antenne auf der Platine. Ohne Antenne kommt bei den Displays kaum etwas an.
-4. Board ins Gehäuse (Teil 15).
+4. Board ins Gehäuse (Teil 13).
 
 ## 4. Kabel zum Gateway
 
@@ -191,14 +188,13 @@ Startet ein Board nicht in den Download-Modus: **BOOT** gedrückt halten, kurz S
 
 ### Displays in den Halter
 
-1. **Haken ankleben** (vorher, Kleber aushärten lassen): je Hälfte einer ganz hinten unten am Kabelgehäuse und einer an der Schräge ganz vorne, innen, mit 2-Komponenten-Kleber. Details in `mechanik/haken/README.md`.
-2. **Filz** unter das Dach über den Displays kleben (hält sie ohne Klappern), Luftweg für die Kühlung freilassen
-3. **Filzgleiter** auf die runden Auflagen innen an den Blenden des Fußes (vier je Hälfte).
-4. Jede Hälfte auf ihre Außenseite legen, Fuge oben. Den Winkelstecker des Flachkabels ins Display stecken, Display samt Kabel von der Fuge her in sein Fach schieben: Flachband in die Rinne, das starre Stück (Buchse und Splitter-Stecker) auf seinen Sattel.
-5. Beide Hälften zusammendrücken, bis die Rastnasen einschnappen. Das Gummiband über die Haken.
-6. Halter aufsetzen: die Lasche in den schmalen Schlitz vor der Lüftung, das Ende der Abdeckung in die Lüftung. Links „Fahrt“, rechts „Leistung“.
+1. **Filz** unter das Dach über den Displays kleben (hält sie ohne Klappern), Luftweg für die Kühlung freilassen
+2. **Filzgleiter** auf die runden Auflagen innen an den Blenden des Fußes (vier je Hälfte).
+3. Jede Hälfte auf ihre Außenseite legen, Fuge oben. Den Winkelstecker des Flachkabels ins Display stecken, Display samt Kabel von der Fuge her in sein Fach schieben: Flachband in die Rinne, das starre Stück (Buchse und Splitter-Stecker) auf seinen Sattel.
+4. Beide Hälften zusammendrücken, bis die Rastnasen einschnappen; vorn in der Blende greift ein Stift in sein Loch. Dann den Halter auf den Kopf legen und unten die zwei Spangen über die Zapfen-Paare schieben, mit dem geschlossenen Ende voraus: unter der Wiege hinter der Front von hinten nach vorn, hinten unter der Abdeckung von vorn nach hinten, bis das Ende am Zapfen anliegt.
+5. Halter aufsetzen: die Lasche in den schmalen Schlitz vor der Lüftung, das Ende der Abdeckung in die Lüftung. Links „Fahrt“, rechts „Leistung“.
 
-Zum Herausnehmen Gummiband ab und die Hälften auseinanderziehen.
+Zum Herausnehmen die Spangen abziehen und die Hälften auseinanderziehen.
 
 ## 8. Prüfen
 

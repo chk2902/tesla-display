@@ -99,7 +99,6 @@ das nicht.
 | [docs/prompts/](docs/prompts/) | Prompts zum Einfügen: [alles einrichten und alle Boards flashen](docs/prompts/alles-einrichten.md), Update über einen anderen Server |
 | [docs/referenzen.md](docs/referenzen.md) | Datenblätter, Schaltpläne, Treiber und CAN-Signalquellen im Netz |
 | [mechanik/README.md](mechanik/README.md) | Halter im Detail (OpenSCAD, Druck, Slicer) |
-| [mechanik/haken/README.md](mechanik/haken/README.md) | Haken für das Gummiband |
 | [docs/can-signale.md](docs/can-signale.md) | genutzte CAN-Signale mit Bitpositionen, was am Auto geprüft ist |
 | [docs/can-zugang.md](docs/can-zugang.md) | Diagnoseanschluss, Gateway-Board, Abschlusswiderstände |
 | [docs/hardware.md](docs/hardware.md) | Display-Board, Pins, Stromverbrauch, Temperaturwächter |
@@ -114,7 +113,7 @@ das nicht.
 | `can-gateway/` | Gateway-Firmware, ESP-IDF v5.5.3 |
 | `common/components/td_core` | gemeinsamer Kern: Auto-Zustand, CAN-Dekoder, ESP-NOW, Update |
 | `tools/` | Update (`ota.py`, `ota_publish.py`), Mitschnitt (`usb_capture.py`), Bilder und Symbole |
-| `mechanik/` | Halter und Haken: OpenSCAD, STL, Slicer-Projekte |
+| `mechanik/` | Halter und Spange: OpenSCAD, STL, Slicer-Projekte |
 | `docs/` | Dokumentation |
 
 ## Haftung

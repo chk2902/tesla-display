@@ -7,7 +7,7 @@ jede auf ihrer Außenseite liegend. Alle Außenkanten sind gerundet (`rund`, `ru
 
 - **Wiege:** nimmt beide Displays nebeneinander auf; Dach mit flach gesenkten Fingerlöchern über
   den Tasten, Blende gegen Sonne und Spiegelung (ab der Display-Front um `blende_w` = 15° nach
-  oben geknickt).
+  oben geknickt), darunter eine Luftführung mit zwei Lüftungsschlitzen in der Blende.
 - **Fuß:** liegt auf der Ablage hinter dem Lenkrad, hakt mit einer Lasche in den schmalen
   Schlitz, trägt die Wiege, deckt die Kabel bis in die Lüftung ab. Vorn eine durchgehende
   senkrechte Front von der Unterkante der Wiege bis auf die Ablage.
@@ -55,8 +55,9 @@ Der Halter ist bei `xc` geteilt, genau zwischen den beiden Displays. Zum Einsetz
 Hälfte auf ihrer Außenseite, die Fuge oben. Den Winkelstecker ins Display stecken, das Display
 samt Kabel von der Fuge her in sein Fach schieben, dabei das Flachband in Rinne und Kammer und das
 starre Stück auf seinen Sattel legen, die runden Kabel hinten unter die Abdeckung. Dann die zweite
-Hälfte genauso bestücken und beide zusammendrücken, bis die Rastnasen einschnappen. Zum
-Herausnehmen die Hälften wieder auseinanderziehen.
+Hälfte genauso bestücken und beide zusammendrücken, bis die Rastnasen einschnappen; vorn greift
+der Stift in der Luftführung in sein Loch. Zuletzt unten die zwei Spangen über die Zapfen
+schieben. Zum Herausnehmen die Spangen abziehen und die Hälften wieder auseinanderziehen.
 
 Damit das seitlich geht, sind Steckeraussparung (hintere Auflage, Unterkante der Rückwand) und
 Kabelrinne von der Mitte des einen Steckers bis zur Mitte des anderen durchgehend offen (`st_x`),
@@ -102,6 +103,46 @@ trichterförmig mit einer Rundung (`schlitz_r` = 3 mm, nach oben zum Dach nur 1 
 Luft weniger Widerstand hat.
 Darüber kann die Wärme abziehen, die die Sonne unter das Dach bringt; tiefer liegen die ESPs
 hinten an der Rückwand an.
+
+**Luftführung vorn** (`lf_*`, seit 30.12.2026): Durch die Tasterlöcher fällt Licht auf die Tasten,
+und die hellen Tasten waren im Spalt über den Displays zu sehen. Unter der Blende steht deshalb eine
+2 mm dicke Wand über die ganze Breite, von Seitenwange zu Seitenwange, `lf_abst` = 12,2 mm vor der
+Display-Front; ihre Unterkante liegt auf Höhe der Display-Oberkante (`lf_unten` = 0). Der Blick
+vom Fahrer trifft auf sie statt in den Spalt. Davor sitzt in der Blende je Display ein Schlitz wie
+hinten (36 × 2 mm, Mitte `lf_schlitz` = 10 mm vor der Display-Front, oben angefast): Die warme
+Luft aus dem Filzspalt zieht unter der Blende nach vorn und dort nach oben ab. Beim Druck steht die
+Wand senkrecht, Stützen braucht sie nicht.
+
+**Stift an der Fuge:** Der Falz am Dach endet am Knick der Blende und hält nur in eine Richtung;
+beim ersten Druck saß die rechte Hälfte vorn an der Blende etwa 1 mm tiefer. An der Fuge ist die
+Luftführung deshalb auf 8 × 5,2 mm verdickt (`stift_block`), dort steckt ein Stift Ø 2,5 × 3 mm
+der rechten Hälfte in einem Loch Ø 2,8 mm der linken (`stift_*`, Spitze und Lochrand angefast).
+Er hält die Blenden nach oben und unten fluchtend.
+
+**Zapfen und Spange** (`haken_*`, `spange.scad`): an zwei Stellen unten je zwei Zapfen links und
+rechts der Fuge, unter der abgesenkten Platte der Wiege hinter der Front (`haken_u` = 3,5) und
+hinten unter der Decke der Abdeckung (115). Die Zapfen sind 3 mm breit, 4 mm tief und 4 mm lang,
+die Außenseiten liegen `haken_abst` = 24 mm auseinander. Außen läuft ein Keil unter 45° von der
+Platte bis 2,8 mm tief, am Ende sitzt ein Querriegel 8 × 1,2 mm (zur Außenseite hin unter 45°
+angeschrägt); so drucken sie ohne Stützen, denn beim Druck zeigt die Außenseite nach unten.
+
+Über jedes Zapfen-Paar kommt eine gedruckte Spange (`spange.scad`, `stl/spange_varianten.stl`),
+2,2 mm dick, 33 × 7 mm. Sie liegt zwischen Platte und Querriegel (0,6 mm Luft zur Platte, hinten
+fällt die Decke ab) und umfasst beide Zapfen mit je einem Schlitz. Dessen Außenwand ist unter 45°
+angeschrägt und liegt flächig am Keil; ziehen die Hälften auseinander, drückt der Keil die Spange
+auf die Flügel des Querriegels. Das geschlossene Ende (3 mm) liegt in der Endlage 2,5 mm auf den
+Flügeln. Die Mitte ist eine Feder, zwei Bügel um ein Langloch: die Spange ist um `vorspannung`
+kürzer als der Abstand der Keile, wird beim Aufschieben gedehnt (Einführschrägen an der
+Schlitzöffnung) und zieht die Hälften zusammen; das gleicht Druckmaße aus und klappert nicht.
+Der Probesatz enthält drei Spangen mit 0,2 / 0,4 / 0,6 mm (1, 2, 3 Kerben an der Außenkante); die
+nehmen, die sich mit Druck aufschieben lässt und fest sitzt.
+
+Einsetzen mit dem Halter auf dem Kopf: die Spange mit dem geschlossenen Ende voraus neben das
+Zapfen-Paar an die Platte legen und 4 mm über die Zapfen schieben, bis das Ende am Zapfen
+anliegt; hinten von vorn nach hinten, vorn von hinten nach vorn. Bei den ersten Drucken mit
+drei Zapfen-Paaren (zusätzlich u = 100) bleibt das mittlere frei; die Spange wird zwischen den
+Paaren 100 und 115 angesetzt (7 mm Lücke zwischen den Riegeln). Erst waren O-Ringe über die
+Zapfen gedacht; sie halten dort nicht.
 
 ## Wiege und Fuß
 
@@ -207,8 +248,10 @@ ihre Dicke an.
 Rasten: `rast` (Höhe der Nase unten) und `filz` (Luft oben) für die Displays; `rast_h`,
 `rast_luft` für die Verbindung der Hälften (halten sie zu locker, `rast_h` erhöhen).
 
-Die Maße der Displays stammen aus der Waveshare-Maßzeichnung (46 × 46 × 22,5 mm, Ecken R5,8);
-die Displays passen damit in den Halter. Die Luft ringsum steht in `clr`. Fremde Modelle,
+Die Maße der Displays stammen aus der Waveshare-Maßzeichnung (46 × 46 × 22,5 mm, Ecken R5,8).
+Die echten Displays sind aber etwas breiter: Mit genau 46 mm blieb an der Trennfuge ein
+Spalt offen. Deshalb ist jede Hälfte innen um `breiter` = 0,25 mm breiter, der ganze Halter
+also um 0,5 mm. Die Luft ringsum steht in `clr`. Fremde Modelle,
 an denen Maße abgenommen wurden, liegen nur lokal in `vorlagen/` (nicht im Repo).
 
 Ausgabe von Hand:
@@ -217,4 +260,5 @@ Ausgabe von Hand:
 openscad -D 'teil="rechts"' -o stl/halter_rechts.stl halter.scad
 openscad -D 'teil="links"' -o stl/halter_links.stl halter.scad
 openscad -D 'teil="kontur"' -o stl/kontur_probe.stl halter.scad
+openscad -D 'teil="varianten"' -o stl/spange_varianten.stl spange.scad
 ```
